@@ -1,8 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
@@ -18,9 +17,13 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
+import { SOCIETY_INFO } from "@/data/society-data";
+import { ShivshahiLogo } from "./shivshahi-logo";
 
 export function Header() {
   const t = useTranslations("Nav");
+  const locale = useLocale();
+  const isMr = locale === "mr";
   const [isScrolled, setIsScrolled] = React.useState(false);
 
   React.useEffect(() => {
@@ -40,16 +43,23 @@ export function Header() {
             <span className="bg-primary-foreground/20 px-2.5 py-0.5 rounded text-[11px] font-semibold tracking-wide">
               {t("registration")}
             </span>
-            <span className="text-[11px] opacity-85 hidden md:inline">
-              • सलग &apos;अ&apos; वर्ग ऑडिट मानांकन • 40+ शाखांचे जाळे
+            <span className="text-[11px] opacity-90 hidden md:inline">
+              • {SOCIETY_INFO.taglineEn} • {isMr ? "स्थापना १९९१" : "Est. 1991"}
             </span>
           </div>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-3">
-              <a href="https://www.facebook.com/Vishaljunner/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:opacity-80 transition-opacity">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              <a
+                href={`https://wa.me/91${SOCIETY_INFO.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:opacity-80 transition-opacity text-[11px] font-semibold"
+              >
+                WhatsApp: {SOCIETY_INFO.whatsapp}
               </a>
-              <span className="text-[11px] opacity-75 font-normal">हेल्पलाइन: 9004479027</span>
+              <span className="text-[11px] opacity-85 font-normal hidden lg:inline">
+                • {isMr ? "हेल्पलाइन" : "Helpline"}: 9594691208
+              </span>
             </div>
             <LanguageSwitcher />
           </div>
@@ -60,27 +70,16 @@ export function Header() {
       <div className={cn("w-full transition-all duration-300 border-b", isScrolled ? "bg-background/95 backdrop-blur-md shadow-md py-2" : "bg-background/90 backdrop-blur-sm py-3")}>
         <div className="max-w-[1400px] mx-auto px-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative w-11 h-11 rounded-xl overflow-hidden bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-              <Image
-                src="/images/logo.png"
-                alt="Vishal Junnar Logo"
-                width={44}
-                height={44}
-                className="object-contain"
-                onError={(e) => {
-                  (e.target as HTMLElement).style.display = 'none';
-                }}
-              />
-              <div className="absolute inset-0 flex items-center justify-center text-primary font-black text-xl -z-10 font-heading">
-                V
-              </div>
-            </div>
+            <ShivshahiLogo
+              size={48}
+              className="rounded-full shadow-sm group-hover:scale-105 transition-transform"
+            />
             <div className="flex flex-col">
-              <span className="font-extrabold text-lg sm:text-xl leading-tight tracking-tight text-primary font-heading">
-                विशाल जुन्नर
+              <span className="font-extrabold text-base sm:text-lg leading-tight tracking-tight text-primary font-heading">
+                {isMr ? "शिवशाही सहकारी पतपेढी" : "Shivshahi Patpedhi"}
               </span>
               <span className="text-[11px] text-muted-foreground font-medium hidden sm:inline">
-                सहकारी पतपेढी लि. (स्थापना १९७९)
+                {isMr ? "मर्यादित, मुंबई (स्थापना १९९१)" : "Maryadit, Mumbai • Smart People Smart Bank"}
               </span>
             </div>
           </Link>
@@ -100,10 +99,18 @@ export function Header() {
                   <NavigationMenuTrigger>{t("aboutUs")}</NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <ul className="grid w-[460px] gap-2 p-3 grid-cols-2">
-                      <ListItem href="/about_us" title={t("overview")}>१९७८ ची स्थापना, इतिहास व ध्येय.</ListItem>
-                      <ListItem href="/directors" title={t("directors")}>१३ सदस्यीय अनुभवी संचालक मंडळ.</ListItem>
-                      <ListItem href="/social_initiatives" title={t("socialInitiatives")}>विशाल जुन्नर प्रतिष्ठान व शिष्यवृत्ती.</ListItem>
-                      <ListItem href="/testimonials" title={t("testimonials")}>५०,०००+ सभासदांचे मनोगत.</ListItem>
+                      <ListItem href="/about_us" title={t("overview")}>
+                        {isMr ? "१९९१ पासून विश्वासार्ह सहकारी सेवा." : "Registered in Mumbai since 1991."}
+                      </ListItem>
+                      <ListItem href="/directors" title={t("directors")}>
+                        {isMr ? "संचालक मंडळाची माहिती." : "Board of Directors details."}
+                      </ListItem>
+                      <ListItem href="/services" title={t("digitalServices")}>
+                        {isMr ? "ठेव संकलन व ग्राहक सेवा." : "Banking & member support services."}
+                      </ListItem>
+                      <ListItem href="/testimonials" title={t("testimonials")}>
+                        {isMr ? "सभासदांचे अनुभव." : "Member experiences."}
+                      </ListItem>
                     </ul>
                   </NavigationMenuContent>
                 </NavigationMenuItem>
@@ -112,18 +119,31 @@ export function Header() {
                 <NavigationMenuItem>
                   <NavigationMenuTrigger>{t("loans")}</NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <ul className="grid w-[600px] gap-2 p-3 grid-cols-2">
-                      <ListItem href="/loans/personal-loan" title={t("personalLoan")}>₹२ लाख तात्काळ कर्ज (१६% p.a.).</ListItem>
-                      <ListItem href="/loans/daily-personal-loan" title={t("dailyPersonalLoan")}>दुकानदारांसाठी दैनिक कर्ज योजना.</ListItem>
-                      <ListItem href="/loans/type/new-vehicle-loan" title={t("newVehicleLoan")}>नवीन वाहनासाठी १२% आकर्षक व्याज.</ListItem>
-                      <ListItem href="/loans/type/old-vehicle-loan" title={t("oldVehicleLoan")}>जुनी चारचाकी व अवजड वाहने.</ListItem>
-                      <ListItem href="/loans/type/business-loans" title={t("businessLoans")}>शॉप खरेदी (१२.७५%) व खेळते भांडवल.</ListItem>
-                      <ListItem href="/loans/type/property-mortgage-loans" title={t("propertyMortgage")}>मालमत्ता व कमर्शियल तारण कर्ज.</ListItem>
-                      <ListItem href="/loans/type/old-home-parchase-loan" title={t("oldHomePurchase")}>१०.७५% दराने घरखरेदी कर्ज.</ListItem>
-                      <ListItem href="/loans/type/pagadi-business-mortgage-loan" title={t("pagadiBusiness")}>मुंबईतील पगडी दुकानांसाठी कर्ज.</ListItem>
+                    <ul className="grid w-[560px] gap-2 p-3 grid-cols-2">
+                      <ListItem href="/loans/gold-loan" title={t("goldLoan")}>
+                        {isMr ? "सोन्याच्या दागिन्यांवर तत्काळ कर्ज." : "Quick & secure loans against gold."}
+                      </ListItem>
+                      <ListItem href="/loans/personal-loan" title={t("personalLoan")}>
+                        {isMr ? "सोप्या परतफेडीसह वैयक्तिक कर्ज." : "Flexible personal loans for members."}
+                      </ListItem>
+                      <ListItem href="/loans/daily-personal-loan" title={t("dailyPersonalLoan")}>
+                        {isMr ? "व्यापाऱ्यांसाठी दैनंदिन कर्ज योजना." : "Daily repayment loans for traders."}
+                      </ListItem>
+                      <ListItem href="/loans/business-loans" title={t("businessLoans")}>
+                        {isMr ? "खेळते भांडवल व दुकान विस्तार." : "Working capital & business growth."}
+                      </ListItem>
+                      <ListItem href="/loans/property-mortgage-loans" title={t("propertyMortgage")}>
+                        {isMr ? "निवासी व व्यावसायिक मालमत्ता तारण." : "Loans against property valuation."}
+                      </ListItem>
+                      <ListItem href="/loans/home-loan" title={t("homeLoan")}>
+                        {isMr ? "घर खरेदी, बांधकाम व नूतनीकरण." : "Home purchase & renovation loans."}
+                      </ListItem>
+                      <ListItem href="/loans/vehicle-loan" title={t("vehicleLoan")}>
+                        {isMr ? "दुचाकी, चारचाकी व व्यावसायिक वाहने." : "New & used vehicle financing."}
+                      </ListItem>
                       <div className="col-span-2 pt-2 border-t mt-1">
                         <Link href="/loans" className="text-xs font-semibold text-primary hover:underline flex items-center justify-between px-2">
-                          सर्व कर्ज योजना व ईएमआय कॅल्क्युलेटर पहा →
+                          {isMr ? "सर्व कर्ज योजना व ईएमआय कॅल्क्युलेटर पहा →" : "View All Loans & EMI Calculator →"}
                         </Link>
                       </div>
                     </ul>
@@ -134,16 +154,28 @@ export function Header() {
                 <NavigationMenuItem>
                   <NavigationMenuTrigger>{t("deposits")}</NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <ul className="grid w-[540px] gap-2 p-3 grid-cols-2">
-                      <ListItem href="/deposits/damdidpat-deposit" title="विशाल दामदीडपट ठेव">६४ महिन्यांत ठेव दीडपट (९०% कर्ज).</ListItem>
-                      <ListItem href="/deposits/fixed-deposit" title="विशाल मुदत ठेव (दामदुप्पट)">१०९ महिन्यांत ठेव दुप्पट करण्याची हमी.</ListItem>
-                      <ListItem href="/deposits/vishal-samruddhi-deposit" title="विशाल समृद्धी ठेव (१३ महिने)">महिला व ज्येष्ठांसाठी ८.९०% व्याज.</ListItem>
-                      <ListItem href="/deposits/daily-deposit" title="दैनंदिन बचत ठेव (पिग्मी)">दररोज प्रतिनिधीमार्फत ₹१० पासून बचत.</ListItem>
-                      <ListItem href="/deposits/recurring-deposit" title={t("recurringDeposit")}>दरमहा ₹१०० पासून आवर्त ठेव.</ListItem>
-                      <ListItem href="/deposits/saving-account" title={t("savingsAccount")}>सिल्व्हर, गोल्ड, प्लॅटिनम बचत खाती.</ListItem>
+                    <ul className="grid w-[560px] gap-2 p-3 grid-cols-2">
+                      <ListItem href="/deposits/fixed-deposit" title={t("fixedDeposit")}>
+                        {isMr ? "१ वर्ष ११% • २ वर्षे ११.५% • ३ वर्षे १२%." : "1 Yr 11% • 2 Yr 11.5% • 3 Yr 12% P.Y."}
+                      </ListItem>
+                      <ListItem href="/deposits/double-deposit-scheme" title={t("doubleDeposit")}>
+                        {isMr ? "विशेष FD: ६.६ वर्षांत रक्कम दुप्पट." : "Special FD doubles in 6.6 years."}
+                      </ListItem>
+                      <ListItem href="/deposits/monthly-income-scheme" title={t("monthlyIncome")}>
+                        {isMr ? "दरमहा उत्पन्न: १०% ते १२.५% P.Y." : "Monthly payout: 10% to 12.5% P.Y."}
+                      </ListItem>
+                      <ListItem href="/deposits/recurring-deposit" title={t("recurringDeposit")}>
+                        {isMr ? "₹५००/महिना पासून • ८% ते १२% P.Y." : "From ₹500/mo • 8% to 12% P.Y."}
+                      </ListItem>
+                      <ListItem href="/deposits/daily-deposit" title={t("dailyDeposit")}>
+                        {isMr ? "₹५०/दिवस पासून • ४% ते १०.५% P.Y." : "From ₹50/day • 4% to 10.5% P.Y."}
+                      </ListItem>
+                      <ListItem href="/deposits/lakhpati-scheme" title={t("lakhpatiScheme")}>
+                        {isMr ? "१ ते ६ वर्षांत ₹१,००,००० लक्ष्य." : "Target ₹1,00,000 in 1 to 6 years."}
+                      </ListItem>
                       <div className="col-span-2 pt-2 border-t mt-1">
                         <Link href="/deposits" className="text-xs font-semibold text-primary hover:underline flex items-center justify-between px-2">
-                          सर्व ठेव योजना व परतावा कॅल्क्युलेटर पहा →
+                          {isMr ? "सर्व ठेव योजना व अधिकृत व्याजदर तक्ते पहा →" : "View All Schemes & Rate Charts →"}
                         </Link>
                       </div>
                     </ul>
@@ -157,14 +189,14 @@ export function Header() {
                   </NavigationMenuLink>
                 </NavigationMenuItem>
 
-                {/* Financials Menu */}
+                {/* Financials */}
                 <NavigationMenuItem>
                   <NavigationMenuLink className={navigationMenuTriggerStyle()} render={<Link href="/annual_reports" />}>
                     {t("financials")}
                   </NavigationMenuLink>
                 </NavigationMenuItem>
 
-                {/* Contact Menu */}
+                {/* Contact */}
                 <NavigationMenuItem>
                   <NavigationMenuLink className={navigationMenuTriggerStyle()} render={<Link href="/contact_us" />}>
                     {t("contact")}
@@ -185,40 +217,40 @@ export function Header() {
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
               </SheetTrigger>
               <SheetContent side="right" className="w-[300px] sm:w-[360px] overflow-y-auto">
-                <SheetTitle className="text-left font-bold text-lg font-heading text-primary flex items-center gap-2 pb-4 border-b">
-                  <div className="w-8 h-8 rounded-lg overflow-hidden border">
-                    <Image src="/images/logo.png" alt="Logo" width={32} height={32} className="object-contain" />
-                  </div>
-                  विशाल जुन्नर पतपेढी
+                <SheetTitle className="text-left font-bold text-base font-heading text-primary flex items-center gap-2 pb-4 border-b">
+                  <ShivshahiLogo size={36} className="rounded-full" />
+                  {isMr ? "शिवशाही सहकारी पतपेढी" : "Shivshahi Patpedhi"}
                 </SheetTitle>
                 <div className="flex flex-col gap-4 py-6 text-sm">
                   <Link href="/" className="font-semibold px-2 py-1.5 rounded-md hover:bg-accent">{t("home")}</Link>
-                  
+
                   <div className="space-y-1">
                     <p className="font-bold text-xs uppercase tracking-wider text-muted-foreground px-2">{t("aboutUs")}</p>
                     <Link href="/about_us" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("overview")}</Link>
                     <Link href="/directors" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("directors")}</Link>
-                    <Link href="/social_initiatives" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("socialInitiatives")}</Link>
+                    <Link href="/services" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("digitalServices")}</Link>
                     <Link href="/testimonials" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("testimonials")}</Link>
                   </div>
 
                   <div className="space-y-1">
                     <p className="font-bold text-xs uppercase tracking-wider text-muted-foreground px-2">{t("loans")}</p>
-                    <Link href="/loans" className="block px-3 py-1 text-primary font-medium">सर्व कर्ज योजना (कॅल्क्युलेटर)</Link>
+                    <Link href="/loans" className="block px-3 py-1 text-primary font-medium">{isMr ? "सर्व कर्ज योजना" : "All Loan Schemes"}</Link>
+                    <Link href="/loans/gold-loan" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("goldLoan")}</Link>
                     <Link href="/loans/personal-loan" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("personalLoan")}</Link>
-                    <Link href="/loans/daily-personal-loan" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("dailyPersonalLoan")}</Link>
-                    <Link href="/loans/type/new-vehicle-loan" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("newVehicleLoan")}</Link>
-                    <Link href="/loans/type/business-loans" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("businessLoans")}</Link>
-                    <Link href="/loans/type/old-home-parchase-loan" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("homeLoan")}</Link>
+                    <Link href="/loans/business-loans" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("businessLoans")}</Link>
+                    <Link href="/loans/home-loan" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("homeLoan")}</Link>
+                    <Link href="/loans/vehicle-loan" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("vehicleLoan")}</Link>
                   </div>
 
                   <div className="space-y-1">
                     <p className="font-bold text-xs uppercase tracking-wider text-muted-foreground px-2">{t("deposits")}</p>
-                    <Link href="/deposits" className="block px-3 py-1 text-primary font-medium">सर्व ठेव योजना (कॅल्क्युलेटर)</Link>
-                    <Link href="/deposits/damdidpat-deposit" className="block px-3 py-1 text-muted-foreground hover:text-foreground">दामदीडपट ठेव (६४ महिने)</Link>
-                    <Link href="/deposits/fixed-deposit" className="block px-3 py-1 text-muted-foreground hover:text-foreground">मुदत ठेव (दामदुप्पट)</Link>
-                    <Link href="/deposits/vishal-samruddhi-deposit" className="block px-3 py-1 text-muted-foreground hover:text-foreground">समृद्धी ठेव (८.९०%)</Link>
-                    <Link href="/deposits/daily-deposit" className="block px-3 py-1 text-muted-foreground hover:text-foreground">दैनिक बचत ठेव</Link>
+                    <Link href="/deposits" className="block px-3 py-1 text-primary font-medium">{isMr ? "सर्व ठेव योजना व तक्ते" : "All Schemes & Rate Charts"}</Link>
+                    <Link href="/deposits/fixed-deposit" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("fixedDeposit")}</Link>
+                    <Link href="/deposits/double-deposit-scheme" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("doubleDeposit")}</Link>
+                    <Link href="/deposits/monthly-income-scheme" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("monthlyIncome")}</Link>
+                    <Link href="/deposits/recurring-deposit" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("recurringDeposit")}</Link>
+                    <Link href="/deposits/daily-deposit" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("dailyDeposit")}</Link>
+                    <Link href="/deposits/lakhpati-scheme" className="block px-3 py-1 text-muted-foreground hover:text-foreground">{t("lakhpatiScheme")}</Link>
                   </div>
 
                   <Link href="/branches" className="font-semibold px-2 py-1.5 rounded-md hover:bg-accent">{t("branches")}</Link>

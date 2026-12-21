@@ -10,7 +10,7 @@ export function DepositCalculator() {
 
   const [depositType, setDepositType] = useState<"FD" | "RD">("FD");
   const [depositAmount, setDepositAmount] = useState<number>(100000);
-  const [interestRate, setInterestRate] = useState<number>(8.5);
+  const [interestRate, setInterestRate] = useState<number>(11);
   const [tenureYears, setTenureYears] = useState<number>(3);
 
   const calculateFD = () => {
@@ -101,8 +101,8 @@ export function DepositCalculator() {
             </div>
             <input
               type="range"
-              min={5}
-              max={12}
+              min={4}
+              max={15}
               step={0.25}
               value={interestRate}
               onChange={(e) => setInterestRate(Number(e.target.value))}

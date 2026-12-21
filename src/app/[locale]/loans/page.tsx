@@ -9,7 +9,7 @@ import { CTASection } from "@/components/cta-section";
 import { EmiCalculator } from "@/components/calculator/emi-calculator";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { LOAN_SCHEMES } from "@/data/society-data";
+import { LOAN_SCHEMES, SOCIETY_INFO } from "@/data/society-data";
 
 export default function LoansPage() {
   const t = useTranslations("Loans");
@@ -19,11 +19,12 @@ export default function LoansPage() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
 
   const categories = [
-    { id: "all", labelEn: "All Loans (10 Schemes)", labelMr: "सर्व कर्ज योजना (१० योजना)" },
+    { id: "all", labelEn: "All Loans", labelMr: "सर्व कर्ज योजना" },
+    { id: "gold", labelEn: "Gold Loan", labelMr: "सोने तारण कर्ज" },
     { id: "personal", labelEn: "Personal & Daily", labelMr: "वैयक्तिक व दैनंदिन" },
-    { id: "vehicle", labelEn: "Vehicle Loans", labelMr: "वाहन तारण" },
     { id: "business", labelEn: "Business & Mortgage", labelMr: "व्यवसाय व मालमत्ता" },
-    { id: "home", labelEn: "Home & Pagadi", labelMr: "गृहकर्ज व पगडी" },
+    { id: "home", labelEn: "Home Loan", labelMr: "गृहकर्ज" },
+    { id: "vehicle", labelEn: "Vehicle Loan", labelMr: "वाहन कर्ज" },
   ];
 
   const filteredLoans = LOAN_SCHEMES.filter(
@@ -38,9 +39,9 @@ export default function LoansPage() {
         <section className="bg-gradient-to-r from-primary/15 via-primary/5 to-background py-16 px-4 border-b">
           <div className="max-w-6xl mx-auto text-center space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary">
-              <span>विशाल जुन्नर सहकारी पतपेढी लि.</span>
+              <span>{isMr ? SOCIETY_INFO.nameMr : SOCIETY_INFO.nameEn}</span>
               <span>•</span>
-              <span>{isMr ? "शाखा पातळीवर त्वरित कर्ज मंजुरी" : "Rapid Branch Level Sanctions"}</span>
+              <span>{isMr ? "नोंदणी क्र. " : "Reg No. "}{SOCIETY_INFO.regNo}</span>
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight text-primary sm:text-5xl font-heading">
               {t("title")}
@@ -78,15 +79,12 @@ export default function LoansPage() {
                     <span className="bg-primary/10 text-primary text-xs font-extrabold px-2.5 py-1 rounded-full font-heading">
                       {scheme.interestRate}
                     </span>
-                    <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400">
-                      कमाल: {scheme.maxAmount}
-                    </span>
                   </div>
                   <CardTitle className="text-lg font-bold text-foreground font-heading group-hover:text-primary transition-colors">
                     {isMr ? scheme.titleMr : scheme.titleEn}
                   </CardTitle>
                   <CardDescription className="text-[11px] text-muted-foreground">
-                    मुदत: {scheme.tenure}
+                    {scheme.maxAmount} • {scheme.tenure}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4 flex-1 flex flex-col justify-between text-xs text-muted-foreground">

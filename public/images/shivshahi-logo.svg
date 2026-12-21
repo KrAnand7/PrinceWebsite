@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="shivshahi-logo-title">
+  <title id="shivshahi-logo-title">Shivshahi Sahakari Patpedhi Maryadit, Mumbai</title>
+  <defs>
+    <!-- Crimson Top Band Gradient -->
+    <linearGradient id="redBand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dc2626" />
+      <stop offset="50%" stop-color="#b91c1c" />
+      <stop offset="100%" stop-color="#881337" />
+    </linearGradient>
+
+    <!-- Bottom Gold-Yellow Band Gradient -->
+    <linearGradient id="goldBand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="50%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+
+    <!-- Inner Medallion Glow -->
+    <radialGradient id="innerGlow" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="65%" stop-color="#fef9c3" />
+      <stop offset="100%" stop-color="#d9f99d" />
+    </radialGradient>
+
+    <!-- Rupee Coin Gradient -->
+    <radialGradient id="coinGrad" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="48%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </radialGradient>
+
+    <!-- Cooperative Green Accent Gradient -->
+    <linearGradient id="leafGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="100%" stop-color="#15803d" />
+    </linearGradient>
+
+    <!-- Hand Gradient -->
+    <linearGradient id="handGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7" />
+      <stop offset="55%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+
+    <!-- Top Curved Text Arc (r=150, optically centered inside r=134..190 red band) -->
+    <path id="topArc" d="M 70 275 A 150 150 0 1 1 330 275" fill="none" />
+
+    <!-- Bottom Curved Text Arc (r=166, optically centered with matra padding) -->
+    <path id="bottomArc" d="M 78 312 A 166 166 0 0 0 322 312" fill="none" />
+  </defs>
+
+  <!-- Outer White Base & Deep Blue Rim -->
+  <circle cx="200" cy="200" r="195" fill="#ffffff" stroke="#1e2a78" stroke-width="5" />
+
+  <!-- Top Crimson Arc Band (250 deg: from 145 deg to 35 deg clockwise) -->
+  <path
+    d="M 44.4 309.0 A 190 190 0 1 1 355.6 309.0 L 309.8 276.9 A 134 134 0 1 0 90.2 276.9 Z"
+    fill="url(#redBand)"
+    stroke="#1e2a78"
+    stroke-width="2"
+  />
+
+  <!-- Bottom Golden-Yellow Arc Band (110 deg: from 145 deg to 35 deg counter-clockwise) -->
+  <path
+    d="M 44.4 309.0 A 190 190 0 0 0 355.6 309.0 L 309.8 276.9 A 134 134 0 0 1 90.2 276.9 Z"
+    fill="url(#goldBand)"
+    stroke="#1e2a78"
+    stroke-width="2"
+  />
+
+  <!-- Inner White Divider & Royal Blue Ring -->
+  <circle cx="200" cy="200" r="134" fill="#ffffff" stroke="#1e2a78" stroke-width="3.5" />
+
+  <!-- Inner Medallion Background -->
+  <circle cx="200" cy="200" r="123" fill="url(#innerGlow)" stroke="#15803d" stroke-width="5.5" />
+  <circle cx="200" cy="200" r="113" fill="none" stroke="#eab308" stroke-width="2" />
+
+  <!-- Decorative Green Wreath Arcs Flanking Coin -->
+  <path
+    d="M 118 248 C 98 214, 100 162, 130 132 C 120 162, 120 208, 138 238 Z"
+    fill="url(#leafGreen)"
+    opacity="0.92"
+  />
+  <path
+    d="M 282 248 C 302 214, 300 162, 270 132 C 280 162, 280 208, 262 238 Z"
+    fill="url(#leafGreen)"
+    opacity="0.92"
+  />
+
+  <!-- Subtle Cooperative Rays Behind Coin -->
+  <g stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" opacity="0.55">
+    <line x1="200" y1="98" x2="200" y2="113" />
+    <line x1="168" y1="104" x2="173" y2="118" />
+    <line x1="232" y1="104" x2="227" y2="118" />
+    <line x1="142" y1="120" x2="152" y2="131" />
+    <line x1="258" y1="120" x2="248" y2="131" />
+  </g>
+
+  <!-- Central Golden Rupee Coin -->
+  <circle cx="200" cy="180" r="56" fill="url(#coinGrad)" stroke="#78350f" stroke-width="3.5" />
+  <circle cx="200" cy="180" r="47" fill="none" stroke="#fef9c3" stroke-width="2.5" opacity="0.85" />
+
+  <!-- Crisp Vector Rupee Symbol (₹) -->
+  <g fill="none" stroke="#7f1d1d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="176" y1="152" x2="224" y2="152" />
+    <line x1="176" y1="167" x2="224" y2="167" />
+    <path d="M 189 152 C 211 152, 213 183, 184 184 L 179 184 L 213 212" />
+  </g>
+
+  <!-- Graceful Cupped Hands Cradling the Coin -->
+  <path
+    d="M 122 214
+       C 124 204, 134 204, 140 214
+       C 148 228, 168 248, 200 251
+       C 232 248, 252 228, 260 214
+       C 266 204, 276 204, 278 214
+       C 282 234, 274 256, 256 268
+       C 238 280, 216 283, 200 282
+       C 184 283, 162 280, 144 268
+       C 126 256, 118 234, 122 214 Z"
+    fill="url(#handGrad)"
+    stroke="#7c2d12"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+  <!-- Center Palm Seam Line -->
+  <path d="M 200 251 Q 200 267 200 282" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round" />
+  <!-- Subtle Finger Fold Lines -->
+  <path d="M 140 242 Q 160 256 184 260" fill="none" stroke="#9a3412" stroke-width="1.8" stroke-linecap="round" opacity="0.55" />
+  <path d="M 260 242 Q 240 256 216 260" fill="none" stroke="#9a3412" stroke-width="1.8" stroke-linecap="round" opacity="0.55" />
+  <!-- Green Cooperative Wrist/Ribbon Accent -->
+  <path
+    d="M 176 276 Q 200 288 224 276 L 218 296 Q 200 301 182 296 Z"
+    fill="#15803d"
+    stroke="#14532d"
+    stroke-width="2.2"
+    stroke-linejoin="round"
+  />
+
+  <!-- Top Curved Marathi Society Name -->
+  <text
+    fill="#ffffff"
+    font-family="'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', 'Kohinoor Devanagari', sans-serif"
+    font-size="25"
+    font-weight="800"
+    letter-spacing="0.3"
+  >
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">
+      शिवशाही सहकारी पतपेढी मर्यादित
+    </textPath>
+  </text>
+
+  <!-- Bottom Curved Location Text -->
+  <text
+    fill="#1e2a78"
+    font-family="'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', 'Kohinoor Devanagari', sans-serif"
+    font-size="27"
+    font-weight="900"
+    letter-spacing="1.2"
+  >
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">
+      मुंबई
+    </textPath>
+  </text>
+
+  <!-- Two Crimson 5-Pointed Stars Flanking मुंबई (centered on bottom band midline) -->
+  <polygon
+    points="126,333 128.8,341.2 137.4,341.2 130.5,346.4 133.2,354.6 126,349.4 118.8,354.6 121.5,346.4 114.6,341.2 123.2,341.2"
+    fill="#b91c1c"
+  />
+  <polygon
+    points="274,333 276.8,341.2 285.4,341.2 278.5,346.4 281.2,354.6 274,349.4 266.8,354.6 269.5,346.4 262.6,341.2 271.2,341.2"
+    fill="#b91c1c"
+  />
+</svg>

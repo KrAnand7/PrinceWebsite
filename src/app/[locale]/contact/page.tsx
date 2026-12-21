@@ -7,6 +7,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { SOCIETY_INFO } from "@/data/society-data";
 
 const GOOGLE_SHEETS_URL = process.env.NEXT_PUBLIC_GOOGLE_SHEETS_URL || "";
 
@@ -18,7 +19,7 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [formData, setFormData] = useState({ name: "", email: "", phone: "", subject: "Loan Inquiry", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", phone: "", subject: "Gold Loan", message: "" });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,7 +31,7 @@ export default function ContactPage() {
         throw new Error("Google Sheets URL not configured");
       }
 
-      const response = await fetch(GOOGLE_SHEETS_URL, {
+      await fetch(GOOGLE_SHEETS_URL, {
         method: "POST",
         mode: "no-cors",
         headers: { "Content-Type": "text/plain" },
@@ -43,9 +44,8 @@ export default function ContactPage() {
         }),
       });
 
-      // With no-cors mode, we can't read the response, but if fetch didn't throw, it was sent
       setSubmitted(true);
-      setFormData({ name: "", email: "", phone: "", subject: "Loan Inquiry", message: "" });
+      setFormData({ name: "", email: "", phone: "", subject: "Gold Loan", message: "" });
       setTimeout(() => setSubmitted(false), 5000);
     } catch (err) {
       console.error("Form submission error:", err);
@@ -67,9 +67,9 @@ export default function ContactPage() {
         <section className="bg-gradient-to-r from-primary/15 via-primary/5 to-background py-16 px-4 border-b">
           <div className="max-w-6xl mx-auto text-center space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary">
-              <span>विशाल जुन्नर सहकारी पतपेढी लि.</span>
+              <span>{isMr ? SOCIETY_INFO.nameMr : SOCIETY_INFO.nameEn}</span>
               <span>•</span>
-              <span>{isMr ? "नोंदणी क्र. BOM/RSR/S/928/1979" : "Reg No. BOM/RSR/S/928/1979"}</span>
+              <span>{isMr ? "नोंदणी क्र. " : "Reg No. "}{SOCIETY_INFO.regNo}</span>
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight text-primary sm:text-5xl font-heading">
               {t("title")}
@@ -105,7 +105,7 @@ export default function ContactPage() {
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder={isMr ? "उदा. मंगेश जाधव" : "e.g. Rajesh Patil"}
+                      placeholder={isMr ? "तुमचे पूर्ण नाव लिहा" : "Enter your full name"}
                       className="w-full px-4 py-2 text-xs rounded-xl border bg-background focus:outline-none focus:ring-2 focus:ring-primary/20"
                     />
                   </div>
@@ -118,7 +118,7 @@ export default function ContactPage() {
                         required
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+91 9004479000"
+                        placeholder="+91 8779970185"
                         className="w-full px-4 py-2 text-xs rounded-xl border bg-background focus:outline-none focus:ring-2 focus:ring-primary/20"
                       />
                     </div>
@@ -141,11 +141,16 @@ export default function ContactPage() {
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       className="w-full px-4 py-2 text-xs rounded-xl border bg-background focus:outline-none focus:ring-2 focus:ring-primary/20"
                     >
+                      <option value="Gold Loan">{isMr ? "सोने तारण कर्ज चौकशी" : "Gold Loan Inquiry"}</option>
                       <option value="Personal Loan">{isMr ? "वैयक्तिक कर्ज चौकशी" : "Personal Loan Inquiry"}</option>
                       <option value="Home Loan">{isMr ? "गृहकर्ज चौकशी" : "Home Loan Inquiry"}</option>
                       <option value="Vehicle Loan">{isMr ? "वाहन कर्ज चौकशी" : "Vehicle Loan Inquiry"}</option>
-                      <option value="Fixed Deposit">{isMr ? "मुदत ठेव (FD) चौकशी" : "Fixed Deposit Inquiry"}</option>
-                      <option value="Savings Account">{isMr ? "बचत खाते उघडणे" : "Open Savings Account"}</option>
+                      <option value="Business Loan">{isMr ? "व्यवसाय कर्ज चौकशी" : "Business Loan Inquiry"}</option>
+                      <option value="Fixed Deposit (FDS)">{isMr ? "मुदत ठेव (FDS) / ६.६ वर्षांत दुप्पट" : "Fixed Deposit (FDS) / Double in 6.6 Yrs"}</option>
+                      <option value="Monthly Income Scheme (MIS)">{isMr ? "मासिक उत्पन्न योजना (MIS)" : "Monthly Income Scheme (MIS)"}</option>
+                      <option value="Monthly Deposit (MDS / RD)">{isMr ? "मासिक ठेव योजना (MDS / RD)" : "Monthly Deposit (MDS / RD)"}</option>
+                      <option value="Daily Deposit (DDS)">{isMr ? "दैनिक ठेव योजना (DDS)" : "Daily Deposit (DDS)"}</option>
+                      <option value="Lakhpati Scheme">{isMr ? "लखपती ठेव योजना" : "Lakhpati Scheme"}</option>
                       <option value="Other">{isMr ? "इतर चौकशी" : "General Inquiry"}</option>
                     </select>
                   </div>
@@ -185,63 +190,80 @@ export default function ContactPage() {
             </CardContent>
           </Card>
 
-          {/* Office Information & Network */}
+          {/* Direct Contact Details */}
           <div className="space-y-6">
-            {/* Administrative Office */}
+            {/* Phone & WhatsApp */}
             <Card className="border-border shadow-md bg-card">
               <CardHeader className="pb-3">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 px-2.5 py-0.5 rounded-full w-fit">
-                  {isMr ? "प्रशासकीय कार्यालय" : "Administrative Office"}
+                  {isMr ? "मोबाईल व व्हॉट्सॲप" : "Mobile & WhatsApp"}
                 </span>
                 <CardTitle className="text-lg font-bold text-foreground font-heading">
-                  {isMr ? "वाशी, नवी मुंबई" : "Vashi, Navi Mumbai"}
+                  {isMr ? "थेट संपर्क क्रमांक" : "Direct Helpline Numbers"}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-2 text-xs text-muted-foreground">
-                <p className="leading-relaxed">
-                  द कॉर्पोरेट पार्क प्रिमायसेस को-ऑप. सोसायटी लि., युनिट क्र. ८०१ ते ८१०, ८ वा मजला, प्लॉट क्र. १४ आणि १५, सेक्टर क्र. १८, वाशी, नवी मुंबई - ४०० ७०३.
+              <CardContent className="space-y-2 text-sm">
+                <div className="grid grid-cols-2 gap-2">
+                  {SOCIETY_INFO.phones.map((num) => (
+                    <a
+                      key={num}
+                      href={`tel:+91${num}`}
+                      className="p-2.5 rounded-xl border bg-muted/40 hover:bg-primary/10 hover:border-primary/30 transition-colors text-center font-bold text-primary text-xs"
+                    >
+                      📞 {num}
+                    </a>
+                  ))}
+                </div>
+                <a
+                  href={`https://wa.me/91${SOCIETY_INFO.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center w-full mt-2 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-colors"
+                >
+                  WhatsApp: +91 {SOCIETY_INFO.whatsapp}
+                </a>
+                <p className="text-xs text-muted-foreground pt-2">
+                  <span className="font-semibold text-foreground">{isMr ? "ईमेल:" : "Email:"}</span>{" "}
+                  <a href={`mailto:${SOCIETY_INFO.email}`} className="text-primary hover:underline">
+                    {SOCIETY_INFO.email}
+                  </a>
                 </p>
-                <p className="font-semibold text-primary pt-1">
-                  दूरध्वनी: 9004479027 / 8976948371
-                </p>
-                <p className="text-[11px] text-muted-foreground">ईमेल: admin@vjsp.co.in</p>
               </CardContent>
             </Card>
 
-            {/* Registered Head Office */}
+            {/* Registered Office */}
             <Card className="border-border shadow-md bg-card">
               <CardHeader className="pb-3">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full w-fit">
-                  {isMr ? "नोंदणीकृत मुख्य कार्यालय" : "Registered Head Office"}
+                  {isMr ? "नोंदणीकृत कार्यालय" : "Registered Office"}
                 </span>
                 <CardTitle className="text-lg font-bold text-foreground font-heading">
-                  {isMr ? "भायखळा, मुंबई" : "Byculla, Mumbai"}
+                  {isMr ? SOCIETY_INFO.nameMr : SOCIETY_INFO.nameEn}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2 text-xs text-muted-foreground">
+                <p className="font-semibold text-primary">
+                  {isMr ? "नोंदणी क्र. " : "Reg No. "}{SOCIETY_INFO.regNo}
+                </p>
                 <p className="leading-relaxed">
-                  बी-३, तळमजला, ससेक्स इंडस्ट्रियल इस्टेट, दादोजी कोंडदेव क्रॉस लेन, भायखळा (पूर्व), मुंबई – ४०० ०२७.
+                  {isMr ? SOCIETY_INFO.addressMr : SOCIETY_INFO.addressEn}
                 </p>
-                <p className="font-semibold text-primary pt-1">
-                  दूरध्वनी: 022-23719928 / 9004479001
-                </p>
-                <p className="text-[11px] text-muted-foreground">ईमेल: headoffice@vjsp.co.in</p>
               </CardContent>
             </Card>
 
-            {/* Branch Locator Link Card */}
+            {/* Schemes Link Card */}
             <Card className="border-primary/20 bg-primary/5 p-6 space-y-3">
               <h4 className="font-bold text-base text-foreground font-heading">
-                {isMr ? "आमचे ४०+ शाखांचे विस्तृत जाळे" : "Our 40+ Branch Network"}
+                {isMr ? "ठेव योजना व अधिकृत व्याजदर तक्ते" : "Deposit Schemes & Rate Charts"}
               </h4>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 {isMr
-                  ? "मुंबई, ठाणे, नवी मुंबई, जुन्नर आणि पुणे परिसरातील आपल्या जवळच्या शाखेचा पत्ता, दूरध्वनी व संपर्क तपशील पहा."
-                  : "Find branch addresses, direct phone numbers, and maps across Mumbai, Thane, Navi Mumbai, Junnar, and Pune."}
+                  ? "लखपती, DDS, MDS (RD), MIS, FDS आणि ६.६ वर्षांत दामदुप्पट योजनेचे संपूर्ण तक्ते पहा."
+                  : "Explore official return tables for Lakhpati, DDS, MDS (RD), MIS, FDS, and Double in 6.6 Years."}
               </p>
-              <Link href="/branches" className="block pt-1">
+              <Link href="/deposits" className="block pt-1">
                 <Button className="w-full text-xs font-semibold gap-2">
-                  <span>{isMr ? "सर्व ४०+ शाखांची यादी पहा" : "View All 40+ Branches"}</span>
+                  <span>{isMr ? "सर्व ठेव योजना पहा" : "View All Deposit Schemes"}</span>
                   <span>→</span>
                 </Button>
               </Link>
@@ -249,11 +271,10 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* Timings Note */}
+        {/* Note */}
         <section className="py-8 px-4 max-w-4xl mx-auto text-center">
-          <div className="p-4 rounded-2xl bg-muted/60 border text-xs text-muted-foreground">
-            <span className="font-bold text-foreground">{isMr ? "कार्यालयीन वेळ:" : "Working Hours:"}</span>{" "}
-            {t("hours")}
+          <div className="p-4 rounded-2xl bg-muted/60 border text-xs text-muted-foreground italic">
+            &ldquo;{isMr ? SOCIETY_INFO.quoteMr : SOCIETY_INFO.quoteEn}&rdquo;
           </div>
         </section>
       </main>

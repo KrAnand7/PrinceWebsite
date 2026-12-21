@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
         <section className="py-12 px-4 max-w-4xl mx-auto space-y-6 text-sm leading-relaxed text-muted-foreground">
           <h2 className="text-xl font-bold text-foreground font-heading">1. Information We Collect</h2>
           <p>
-            Vishal Junnar Sahakari Pathpedhi Ltd. respects your privacy and is committed to protecting member data. We collect personal information such as name, contact details, loan application data, and banking details solely for providing financial services in compliance with cooperative society regulations.
+            Shivshahi Sahakari Patpedhi Maryadit, Mumbai (Reg No. BOM/WP/RSR/CR/123/1991) respects your privacy and is committed to protecting member data. We collect personal information such as name, contact details, loan application data, and banking details solely for providing financial services in compliance with cooperative society regulations.
           </p>
 
           <h2 className="text-xl font-bold text-foreground font-heading">2. Use of Information</h2>
@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
 
           <h2 className="text-xl font-bold text-foreground font-heading">4. Contact Us</h2>
           <p>
-            If you have any questions regarding this Privacy Policy, please contact our Head Office at Junnar Main Bazaar Peth, Pune District, Maharashtra.
+            If you have any questions regarding this Privacy Policy, please contact Shivshahi Sahakari Patpedhi Maryadit, Mumbai at shivshahipatpedhi@gmail.com or call 8779970185 / 9594691208.
           </p>
         </section>
       </main>

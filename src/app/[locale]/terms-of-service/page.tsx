@@ -23,7 +23,7 @@ export default function TermsOfServicePage() {
         <section className="py-12 px-4 max-w-4xl mx-auto space-y-6 text-sm leading-relaxed text-muted-foreground">
           <h2 className="text-xl font-bold text-foreground font-heading">1. General Terms</h2>
           <p>
-            By accessing or using the services provided by Vishal Junnar Sahakari Pathpedhi Ltd., you agree to abide by the rules, bylaws, and guidelines of the Cooperative Credit Society Act and the bylaws of the Pathpedhi.
+            By accessing or using the services provided by Shivshahi Sahakari Patpedhi Maryadit, Mumbai (Reg No. BOM/WP/RSR/CR/123/1991), you agree to abide by the rules, bylaws, and guidelines of the Cooperative Credit Society Act and the bylaws of the Patpedhi.
           </p>
 
           <h2 className="text-xl font-bold text-foreground font-heading">2. Membership & Accounts</h2>

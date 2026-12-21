@@ -25,7 +25,7 @@ export function TestimonialsSection() {
           viewport={{ once: true }}
           className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900 dark:text-white mb-4"
         >
-          {t("heading")}
+          {t("title")}
         </motion.h2>
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
@@ -34,7 +34,7 @@ export function TestimonialsSection() {
           transition={{ delay: 0.1 }}
           className="text-lg text-slate-600 dark:text-slate-400"
         >
-          {t("subheading")}
+          {t("subtitle")}
         </motion.p>
       </div>
 

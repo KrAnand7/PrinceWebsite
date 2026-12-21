@@ -9,7 +9,7 @@ import { CTASection } from "@/components/cta-section";
 import { EmiCalculator } from "@/components/calculator/emi-calculator";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { LOAN_SCHEMES, LoanScheme } from "@/data/society-data";
+import { LOAN_SCHEMES, LoanScheme, SOCIETY_INFO } from "@/data/society-data";
 
 export default function LoanSlugPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = use(params);
@@ -22,39 +22,33 @@ export default function LoanSlugPage({ params }: { params: Promise<{ slug: strin
     slug,
     titleEn: slug.replace(/-/g, " ").toUpperCase(),
     titleMr: slug.replace(/-/g, " "),
-    interestRate: "12.00% - 14.00% P.A.",
-    maxAmount: "Up to ₹1,50,00,000",
-    tenure: "Up to 180 Months",
+    interestRate: "Contact for current rate",
+    maxAmount: "As per society policy",
+    tenure: "Flexible tenure",
     category: "business",
     featuresEn: [
-      "Rapid branch-level sanction and disbursement",
-      "Flexible repayment tenure to match your cashflow",
-      "No hidden processing charges",
+      "All types of loans & Gold Loan available at Shivshahi Sahakari Patpedhi Maryadit, Mumbai",
+      "Transparent terms and simple documentation",
     ],
     featuresMr: [
-      "शाखा पातळीवर त्वरित कर्ज मंजुरी व वाटप",
-      "हप्ते भरण्यासाठी सोयीस्कर परतफेडीची मुदत",
-      "कोणतेही छुपे शुल्क नाही",
+      "शिवशाही सहकारी पतपेढी मर्यादित, मुंबईमध्ये सर्व प्रकारची कर्जे आणि सोने तारण कर्ज उपलब्ध",
+      "पारदर्शक अटी व सोपी कागदपत्रे",
     ],
     eligibilityEn: [
-      "Must be an active member of Vishal Junnar Sahakari Pathpedhi Ltd",
-      "Verifiable monthly income source",
-      "Two solvent member guarantors",
+      "Must be a member of Shivshahi Sahakari Patpedhi Maryadit, Mumbai",
+      "Valid KYC and income proof",
     ],
     eligibilityMr: [
-      "पतपेढीचे अधिकृत सभासद असणे आवश्यक",
-      "उत्पन्नाचा नियमित व प्रमाणित स्त्रोत",
-      "दोन सक्षम जामीनदार",
+      "शिवशाही सहकारी पतपेढी मर्यादित, मुंबईचे सभासद असणे आवश्यक",
+      "वैध केवायसी आणि उत्पन्नाचा पुरावा",
     ],
     documentsEn: [
-      "KYC: Aadhaar Card, PAN Card, Ration Card, Voter ID",
-      "Last 3 years ITR / Salary slips of applicant and guarantors",
-      "Last 6 months bank statement",
+      "KYC: Aadhaar Card, PAN Card, Address Proof",
+      "Income proof and recent bank statement",
     ],
     documentsMr: [
-      "केवायसी: आधार कार्ड, पॅन कार्ड, रेशन कार्ड, मतदान कार्ड",
-      "कर्जदार व जामीनदारांचे मागील ३ वर्षांचे आयटीआर किंवा पगारपत्रक",
-      "मागील ६ महिन्यांचे बँक स्टेटमेंट",
+      "केवायसी: आधार कार्ड, पॅन कार्ड, पत्त्याचा पुरावा",
+      "उत्पन्नाचा पुरावा व अलीकडील बँक स्टेटमेंट",
     ],
   };
 
@@ -66,7 +60,7 @@ export default function LoanSlugPage({ params }: { params: Promise<{ slug: strin
         <section className="bg-gradient-to-r from-primary/15 via-primary/5 to-background py-16 px-4 border-b">
           <div className="max-w-6xl mx-auto text-center space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary">
-              <span>विशाल जुन्नर सहकारी पतपेढी लि.</span>
+              <span>{isMr ? SOCIETY_INFO.nameMr : SOCIETY_INFO.nameEn}</span>
               <span>•</span>
               <span>{isMr ? "कर्ज योजना तपशील" : "Loan Product Details"}</span>
             </div>
@@ -75,8 +69,8 @@ export default function LoanSlugPage({ params }: { params: Promise<{ slug: strin
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               {isMr
-                ? `व्याजदर: ${loan.interestRate} • कमाल मर्यादा: ${loan.maxAmount} • मुदत: ${loan.tenure}`
-                : `Interest Rate: ${loan.interestRate} • Max Limit: ${loan.maxAmount} • Tenure: ${loan.tenure}`}
+                ? `${loan.interestRate} • ${loan.maxAmount} • ${loan.tenure}`
+                : `${loan.interestRate} • ${loan.maxAmount} • ${loan.tenure}`}
             </p>
           </div>
         </section>
@@ -85,18 +79,18 @@ export default function LoanSlugPage({ params }: { params: Promise<{ slug: strin
         <section className="py-12 px-4 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
             {/* Highlights Bar */}
-            <div className="grid grid-cols-3 gap-4 p-5 bg-card rounded-2xl border shadow-sm text-center">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-5 bg-card rounded-2xl border shadow-sm text-center">
               <div>
-                <span className="text-[11px] text-muted-foreground block">{isMr ? "वार्षिक व्याजदर" : "Interest Rate"}</span>
-                <span className="text-lg sm:text-xl font-black text-primary font-heading">{loan.interestRate}</span>
+                <span className="text-[11px] text-muted-foreground block">{isMr ? "व्याजदर" : "Interest Rate"}</span>
+                <span className="text-base font-black text-primary font-heading">{loan.interestRate}</span>
               </div>
-              <div className="border-x">
-                <span className="text-[11px] text-muted-foreground block">{isMr ? "कमाल मर्यादा" : "Max Limit"}</span>
-                <span className="text-lg sm:text-xl font-black text-foreground font-heading">{loan.maxAmount}</span>
+              <div className="sm:border-x">
+                <span className="text-[11px] text-muted-foreground block">{isMr ? "कर्ज मर्यादा" : "Loan Limit"}</span>
+                <span className="text-base font-black text-foreground font-heading">{loan.maxAmount}</span>
               </div>
               <div>
-                <span className="text-[11px] text-muted-foreground block">{isMr ? "परतफेड मुदत" : "Max Tenure"}</span>
-                <span className="text-lg sm:text-xl font-black text-amber-600 dark:text-amber-400 font-heading">{loan.tenure}</span>
+                <span className="text-[11px] text-muted-foreground block">{isMr ? "परतफेड मुदत" : "Tenure"}</span>
+                <span className="text-base font-black text-amber-600 dark:text-amber-400 font-heading">{loan.tenure}</span>
               </div>
             </div>
 
@@ -150,13 +144,12 @@ export default function LoanSlugPage({ params }: { params: Promise<{ slug: strin
               </Card>
             </div>
 
-            {/* EMI Calculator */}
             <div>
               <EmiCalculator />
             </div>
           </div>
 
-          {/* Sidebar CTA & Branch contact */}
+          {/* Sidebar CTA */}
           <div className="space-y-6">
             <Card className="bg-primary text-primary-foreground shadow-xl border-none p-6 space-y-4">
               <h3 className="text-xl font-extrabold font-heading">
@@ -164,16 +157,16 @@ export default function LoanSlugPage({ params }: { params: Promise<{ slug: strin
               </h3>
               <p className="text-xs leading-relaxed opacity-90">
                 {isMr
-                  ? "शाखा पातळीवर विनाविलंब कर्ज मंजुरीसाठी आजच आपल्या जवळच्या शाखेला भेट द्या किंवा आमच्या हेल्पलाइनवर कॉल करा."
-                  : "Visit your nearest branch for fast branch-level sanctions or call our helpline directly."}
+                  ? "सध्याच्या व्याजदरासाठी आणि पात्रता तपासणीसाठी आजच कॉल किंवा व्हॉट्सॲप करा."
+                  : "Call or WhatsApp our office for current interest rates and eligibility details."}
               </p>
               <div className="p-3 bg-white/10 rounded-xl space-y-1 text-xs">
-                <p className="font-semibold">हेल्पलाइन: 9004479027 / 8976948371</p>
-                <p className="text-[11px] opacity-80">सोम-शुक्र १० ते ६ | शनि १० ते १:३०</p>
+                <p className="font-semibold">{SOCIETY_INFO.phonesDisplay}</p>
+                <p className="text-[11px] opacity-90">{SOCIETY_INFO.email}</p>
               </div>
-              <Link href="/branches" className="block">
+              <Link href="/contact_us" className="block">
                 <Button variant="secondary" className="w-full font-bold text-xs">
-                  {isMr ? "जवळची शाखा शोधा (४०+ शाखा)" : "Locate Nearest Branch (40+)"}
+                  {isMr ? "चौकशी फॉर्म भरा →" : "Send Inquiry →"}
                 </Button>
               </Link>
             </Card>
@@ -187,10 +180,10 @@ export default function LoanSlugPage({ params }: { params: Promise<{ slug: strin
                   <Link
                     key={l.slug}
                     href={`/loans/${l.slug}`}
-                    className="block p-2 rounded-lg hover:bg-muted text-muted-foreground hover:text-primary transition-colors flex justify-between items-center"
+                    className="p-2 rounded-lg hover:bg-muted text-muted-foreground hover:text-primary transition-colors flex justify-between items-center"
                   >
                     <span>{isMr ? l.titleMr : l.titleEn}</span>
-                    <span className="text-[11px] font-bold text-primary">{l.interestRate}</span>
+                    <span className="text-[11px] font-bold text-primary">→</span>
                   </Link>
                 ))}
               </div>

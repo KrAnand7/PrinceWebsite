@@ -18,8 +18,8 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Vishal Junnar Sahakari Pathpedhi Ltd",
-  description: "Official Website of Vishal Junnar Sahakari Pathpedhi Ltd - Reliable Cooperative Credit Society in Junnar, Maharashtra",
+  title: "Shivshahi Sahakari Patpedhi Maryadit, Mumbai | Smart People Smart Bank",
+  description: "Official Website of Shivshahi Sahakari Patpedhi Maryadit, Mumbai (Reg No. BOM/WP/RSR/CR/123/1991) - All Types of Loan Available & Gold Loan, DDS, MDS (RD), MIS, FDS, Lakhpati Scheme & Special FD Double in 6.6 Years.",
 };
 
 export default async function RootLayout({
